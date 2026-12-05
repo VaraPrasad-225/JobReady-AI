@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Progress | JobReady AI</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5ff;
+      color: #344054;
+    }
+
+    header {
+      background: white;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px #00000010;
+    }
+
+    header strong { color: #4f46e5; }
+
+    header a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 0 18px;
+    }
+
+    h1 { color: #1d2939; margin-bottom: 10px; }
+
+    .intro {
+      color: #667085;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px #00000008;
+    }
+
+    .card h3 {
+      color: #667085;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .number {
+      color: #4f46e5;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .section {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      margin-bottom: 16px;
+      color: #1d2939;
+    }
+
+    .item { margin: 16px 0; }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #eaecf0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;
+      background: #4f46e5;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    button {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover { background: #3730a3; }
+
+    .note {
+      color: #667085;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .history-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #eaecf0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .history-item:last-child { border-bottom: none; }
+
+    .history-score {
+      color: #4f46e5;
+      font-weight: bold;
+    }
+
+    #message {
+      margin-bottom: 15px;
+      color: #667085;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 500px) {
+      header { padding: 15px 4%; }
+      .section { padding: 18px; }
+      .number { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <strong>JobReady AI | My Progress</strong>
+    <a href="dashboard.html">← Dashboard</a>
+  </header>
+
+  <main>
+    <h1>My Learning Progress</h1>
+    <p class="intro">Track your practice activity and quiz performance.</p>
+
+    <p id="message">Loading your progress...</p>
+
+    <section class="stats">
+
+      <div class="card">
+        <h3>Quiz Attempts</h3>
+        <div class="number" id="attempts">0</div>
+      </div>
+
+      <div class="card">
+        <h3>Best Quiz Score</h3>
+        <div class="number" id="bestScore">—</div>
+      </div>
+
+      <div class="card">
+        <h3>Resume Builder</h3>
+        <div class="number" id="resumeStatus">Loading...</div>
+      </div>
+
+    </section>
+
+    <section class="section">
+      <h2>Activity</h2>
+
+      <p class="note">
+        Your quiz history and resume status are loaded from the database.
+      </p>
+
+      <div class="item">
+        <div class="item-top">
+          <strong>Resume details</strong>
+          <span id="resumeLabel">Checking...</span>
+        </div>
+        <div class="bar">
+          <div class="fill" id="resumeBar"></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <strong>Quiz score tracking</strong>
+          <span id="quizLabel">Not attempted</span>
+        </div>
+        <div class="bar">
+          <div class="fill" id="quizBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Quiz History</h2>
+      <div id="quizHistory" class="note">Loading quiz history...</div>
+    </section>
+
+    <button type="button" onclick="window.location.href='quiz.html'">
+      Practice Quiz
+    </button>
+
+  </main>
+
+  <script>
+    const QUIZ_API = "http://localhost:8081/api/quiz";
+    const RESUME_API = "http://localhost:8081/api/resumes";
+
+    // Load Resume Status from MySQL
+    async function loadResumeStatus(userId) {
+      const status = document.getElementById("resumeStatus");
+      const label = document.getElementById("resumeLabel");
+      const bar = document.getElementById("resumeBar");
+
+      try {
+        const response = await fetch(
+          `${RESUME_API}/${encodeURIComponent(userId)}`
+        );
+
+        if (response.ok) {
+          status.textContent = "Completed";
+          label.textContent = "Details saved";
+          bar.style.width = "100%";
+        } else if (response.status === 404) {
+          status.textContent = "Not started";
+          label.textContent = "Not saved";
+          bar.style.width = "0%";
+        } else {
+          throw new Error("Unable to check resume status");
+        }
+
+      } catch (error) {
+        console.error("Resume status error:", error);
+        status.textContent = "Unavailable";
+        label.textContent = "Could not load";
+        bar.style.width = "0%";
+      }
+    }
+
+    // Load Quiz Progress from MySQL
+    async function loadProgress() {
+      const userId = localStorage.getItem("userId");
+
+      const message = document.getElementById("message");
+      const history = document.getElementById("quizHistory");
+
+      if (!userId) {
+        message.textContent = "Please login to view your progress.";
+        history.textContent = "Login required to view quiz history.";
+        document.getElementById("resumeStatus").textContent = "Login required";
+        document.getElementById("resumeLabel").textContent = "Login required";
+        return;
+      }
+
+      // Load resume and quiz data together
+      await loadResumeStatus(userId);
+
+      try {
+        const response = await fetch(
+          `${QUIZ_API}/${encodeURIComponent(userId)}`
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load quiz results.");
+        }
+
+        const results = await response.json();
+
+        if (!Array.isArray(results)) {
+          throw new Error("Invalid quiz history response.");
+        }
+
+        document.getElementById("attempts").textContent =
+          results.length;
+
+        if (results.length === 0) {
+          document.getElementById("bestScore").textContent = "—";
+          document.getElementById("quizLabel").textContent = "Not attempted";
+          document.getElementById("quizBar").style.width = "0%";
+          history.textContent = "No quiz attempts yet. Start practicing!";
+          message.textContent = "Your progress is up to date.";
+          return;
+        }
+
+        // Calculate Best Score
+        const bestResult = results.reduce((best, current) => {
+          return Number(current.percentage) > Number(best.percentage)
+            ? current
+            : best;
+        });
+
+        document.getElementById("bestScore").textContent =
+          `${bestResult.score} / ${bestResult.totalQuestions}`;
+
+        document.getElementById("quizLabel").textContent =
+          `${Number(bestResult.percentage).toFixed(0)}% best score`;
+
+        document.getElementById("quizBar").style.width =
+          `${Math.min(100, Number(bestResult.percentage))}%`;
+
+        // Display Quiz History
+        history.innerHTML = "";
+
+        results.forEach((item, index) => {
+          const historyItem = document.createElement("div");
+          historyItem.className = "history-item";
+
+          const details = document.createElement("span");
+          details.textContent = `Attempt ${results.length - index}`;
+
+          const score = document.createElement("span");
+          score.className = "history-score";
+          score.textContent =
+            `${item.score} / ${item.totalQuestions} (${Number(item.percentage).toFixed(0)}%)`;
+
+          const date = document.createElement("small");
+          date.style.color = "#667085";
+          date.textContent = item.attemptedAt
+            ? new Date(item.attemptedAt).toLocaleString()
+            : "Date unavailable";
+
+          historyItem.append(details, score, date);
+          history.appendChild(historyItem);
+        });
+
+        message.textContent = "Your progress is loaded successfully!";
+
+      } catch (error) {
+        console.error("Quiz progress error:", error);
+        message.textContent =
+          "Unable to load quiz progress. Please check the backend.";
+        history.textContent = "Quiz history could not be loaded.";
+      }
+    }
+
+    loadProgress();
+  </script>
+
+</body>
+</html>

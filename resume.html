@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder | JobReady AI</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        body {
+            background: #f8f9ff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e1b4b;
+        }
+
+        header {
+            background: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        header strong {
+            font-size: 21px;
+            color: #4f46e5;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 17px;
+            border: 1px solid #e8eaff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        h1, h2 {
+            color: #312e81;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: 25px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: 600;
+            color: #344054;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dbe0f0;
+            border-radius: 9px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            background: #fcfcff;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+            background: white;
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            background: #4f46e5;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3730a3;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #saveMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .resume {
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            min-height: 500px;
+            border-radius: 10px;
+            background: white;
+            overflow-wrap: anywhere;
+        }
+
+        .resume h2 {
+            color: #4f46e5;
+            margin-bottom: 5px;
+            font-size: 25px;
+        }
+
+        .resume h3 {
+            margin: 22px 0 9px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 7px;
+            color: #312e81;
+            font-size: 16px;
+        }
+
+        .resume p {
+            margin: 7px 0;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-contact {
+            color: #64748b !important;
+            font-size: 13px !important;
+        }
+
+        .print-button {
+            width: 100%;
+        }
+
+        @media (max-width: 800px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 15px 18px;
+            }
+
+            header strong {
+                font-size: 17px;
+            }
+
+            main {
+                margin: 22px auto;
+                padding: 0 13px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .resume {
+                padding: 20px;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                background: white;
+            }
+
+            header,
+            .form-panel,
+            .preview-title,
+            .print-button,
+            #saveMessage {
+                display: none !important;
+            }
+
+            main {
+                display: block;
+                margin: 0;
+                padding: 0;
+                max-width: none;
+            }
+
+            .panel {
+                padding: 0;
+                border: none;
+                box-shadow: none;
+            }
+
+            .resume {
+                border: none;
+                padding: 0;
+                min-height: auto;
+            }
+
+            .resume h2 {
+                color: #4f46e5 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <strong>JobReady AI | Resume Builder</strong>
+    <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+
+    <section class="panel form-panel">
+
+        <h1>Build Your Resume</h1>
+
+        <form id="resumeForm">
+
+            <label for="fullName">Full Name</label>
+            <input id="fullName" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" required>
+
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel">
+
+            <label for="objective">Career Objective</label>
+            <textarea id="objective"></textarea>
+
+            <label for="education">Education</label>
+            <textarea id="education"></textarea>
+
+            <label for="skills">Technical Skills</label>
+            <textarea id="skills"></textarea>
+
+            <label for="projects">Projects</label>
+            <textarea id="projects"></textarea>
+
+            <label for="experience">Experience / Training</label>
+            <textarea id="experience"></textarea>
+
+            <button type="submit" id="saveButton">
+                Save Resume & Update Preview
+            </button>
+
+        </form>
+
+        <p id="saveMessage" role="status"></p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="preview-title">Resume Preview</h2>
+
+        <div class="resume" id="resumePreview">
+
+            <h2 id="previewName">Your Name</h2>
+            <p id="previewContact" class="preview-contact">Email | Phone</p>
+
+            <h3>Career Objective</h3>
+            <p id="previewObjective">Your career objective will appear here.</p>
+
+            <h3>Education</h3>
+            <p id="previewEducation">Your education details will appear here.</p>
+
+            <h3>Technical Skills</h3>
+            <p id="previewSkills">Your skills will appear here.</p>
+
+            <h3>Projects</h3>
+            <p id="previewProjects">Your projects will appear here.</p>
+
+            <h3>Experience / Training</h3>
+            <p id="previewExperience">Your experience will appear here.</p>
+
+        </div>
+
+        <button class="print-button" type="button" onclick="window.print()">
+            Print / Save as PDF
+        </button>
+
+    </section>
+
+</main>
+
+<script>
+
+    const API_URL = "http://localhost:8081/api/resumes";
+    const USER_ID = localStorage.getItem("userId");
+
+    const form = document.getElementById("resumeForm");
+    const saveButton = document.getElementById("saveButton");
+    const saveMessage = document.getElementById("saveMessage");
+
+    const fieldIds = [
+        "fullName",
+        "email",
+        "phone",
+        "objective",
+        "education",
+        "skills",
+        "projects",
+        "experience"
+    ];
+
+    function getFormData() {
+        const data = {};
+
+        fieldIds.forEach(id => {
+            data[id] = document.getElementById(id).value.trim();
+        });
+
+        return data;
+    }
+
+    function updatePreview(data) {
+
+        document.getElementById("previewName").textContent =
+            data.fullName || "Your Name";
+
+        document.getElementById("previewContact").textContent =
+            [data.email, data.phone].filter(Boolean).join(" | ") || "Email | Phone";
+
+        document.getElementById("previewObjective").textContent =
+            data.objective || "Your career objective will appear here.";
+
+        document.getElementById("previewEducation").textContent =
+            data.education || "Your education details will appear here.";
+
+        document.getElementById("previewSkills").textContent =
+            data.skills || "Your skills will appear here.";
+
+        document.getElementById("previewProjects").textContent =
+            data.projects || "Your projects will appear here.";
+
+        document.getElementById("previewExperience").textContent =
+            data.experience || "Your experience will appear here.";
+    }
+
+    // LOAD RESUME FROM MYSQL
+    async function loadResume() {
+
+        if (!USER_ID) {
+            saveMessage.style.color = "#dc2626";
+            saveMessage.textContent = "Please login first.";
+            saveButton.disabled = true;
+            return;
+        }
+
+        try {
+
+            const response = await fetch(`${API_URL}/${USER_ID}`);
+
+            if (!response.ok) {
+                throw new Error("Unable to load resume");
+            }
+
+            const data = await response.json();
+
+            if (!data.id) {
+                saveMessage.style.color = "#344054";
+                saveMessage.textContent = "No saved resume found. Create your resume.";
+                return;
+            }
+
+            fieldIds.forEach(id => {
+                document.getElementById(id).value = data[id] || "";
+            });
+
+            updatePreview(data);
+
+            localStorage.setItem("jobreadyResume", JSON.stringify(data));
+
+            saveMessage.style.color = "#15803d";
+            saveMessage.textContent = "Saved resume loaded successfully!";
+
+        } catch (error) {
+
+            console.error("Resume loading error:", error);
+
+            saveMessage.style.color = "#dc2626";
+            saveMessage.textContent = "Could not load resume. Check backend.";
+
+        }
+    }
+
+    // SAVE OR UPDATE RESUME
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        if (!USER_ID) {
+            saveMessage.style.color = "#dc2626";
+            saveMessage.textContent = "Please login first.";
+            return;
+        }
+
+        const data = getFormData();
+
+        updatePreview(data);
+
+        localStorage.setItem("jobreadyResume", JSON.stringify(data));
+
+        const resumeData = {
+            fullName: data.fullName,
+            email: data.email,
+            phone: data.phone,
+            objective: data.objective,
+            education: data.education,
+            skills: data.skills,
+            projects: data.projects,
+            experience: data.experience
+        };
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        saveMessage.style.color = "#344054";
+        saveMessage.textContent = "Saving resume...";
+
+        try {
+
+            const response = await fetch(`${API_URL}/${USER_ID}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(resumeData)
+            });
+
+            if (!response.ok) {
+                throw new Error("Server error: " + response.status);
+            }
+
+            const result = await response.json();
+
+            saveMessage.style.color = "#15803d";
+            saveMessage.textContent = "Resume saved/updated successfully in MySQL!";
+
+            console.log("Saved resume ID:", result.id);
+
+        } catch (error) {
+
+            console.error("Resume save error:", error);
+
+            saveMessage.style.color = "#dc2626";
+            saveMessage.textContent = "Database save failed. Check backend.";
+
+        } finally {
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Resume & Update Preview";
+
+        }
+
+    });
+
+    // Load saved resume when page opens
+    loadResume();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+
+# Java
+*.class
+target/
+*.jar
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+# Old duplicate backend
+/jobready-backend/
+
+# Old standalone Java files
+/CorsFilter.java
+/HealthServlet.java
+/RegisterServlet.java

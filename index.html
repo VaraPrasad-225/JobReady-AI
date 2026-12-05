@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress | JobReady AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      background: white;
+      box-shadow: 0 2px 12px #0000000d;
+    }
+
+    .logo { color: #4f46e5; font-size: 23px; font-weight: bold; }
+    header a { color: #4f46e5; text-decoration: none; font-weight: bold; }
+
+    main { max-width: 1000px; margin: auto; padding: 40px 20px; }
+    h1 { margin-bottom: 10px; }
+    .intro { color: #667085; margin-bottom: 28px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #00000008;
+    }
+
+    .card h2 { color: #4f46e5; margin-bottom: 8px; }
+    .card p { color: #667085; }
+
+    .progress-section { margin-top: 24px; }
+    .progress-section h2 { margin-bottom: 18px; }
+
+    .progress-item { margin-bottom: 22px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .bar {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: #4f46e5;
+      border-radius: 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">JobReady AI</div>
+    <a href="dashboard.html">Dashboard</a>
+  </header>
+
+  <main>
+    <h1>My Progress</h1>
+    <p class="intro">Track your interview preparation activity.</p>
+
+    <section class="stats">
+      <article class="card">
+        <h2 id="questions">0</h2>
+        <p>Questions Practiced</p>
+      </article>
+
+      <article class="card">
+        <h2 id="quizzes">0</h2>
+        <p>Quizzes Completed</p>
+      </article>
+
+      <article class="card">
+        <h2 id="average">0%</h2>
+        <p>Average Quiz Score</p>
+      </article>
+    </section>
+
+    <section class="card progress-section">
+      <h2>Preparation Overview</h2>
+
+      <div class="progress-item">
+        <div class="progress-label">
+          <span>Java</span><span>40%</span>
+        </div>
+        <div class="bar"><div class="fill" style="width: 40%"></div></div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-label">
+          <span>SQL</span><span>25%</span>
+        </div>
+        <div class="bar"><div class="fill" style="width: 25%"></div></div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-label">
+          <span>Web Development</span><span>60%</span>
+        </div>
+        <div class="bar"><div class="fill" style="width: 60%"></div></div>
+      </div>
+
+      <p style="color:#667085; margin-top:20px;">
+        Sample progress only. Actual activity will be shown after backend integration.
+      </p>
+    </section>
+
+    <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+  </main>
+
+  <script>
+    // Sample values; these will be replaced with saved user activity later.
+    document.getElementById("questions").textContent = "0";
+    document.getElementById("quizzes").textContent = "0";
+    document.getElementById("average").textContent = "0%";
+  </script>
+</body>
+</html>

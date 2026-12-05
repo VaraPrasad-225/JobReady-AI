@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | JobReady AI</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        body {
+            background: #f8f9ff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e1b4b;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h2 {
+            color: #4f46e5;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logout-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 22px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #3730a3;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 45px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(79,70,229,0.18);
+        }
+
+        .welcome h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #e0e7ff;
+            font-size: 16px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 17px;
+            border: 1px solid #e8eaff;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(79,70,229,0.12);
+            border-color: #c7d2fe;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2ff;
+            border-radius: 13px;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #312e81;
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #4f46e5;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            header h2 {
+                font-size: 21px;
+            }
+
+            main {
+                margin: 25px auto;
+            }
+
+            .welcome {
+                padding: 28px 22px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>JobReady AI</h2>
+        <button class="logout-btn" id="logoutButton" type="button">
+            Logout
+        </button>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h1 id="welcomeMessage">Welcome!</h1>
+            <p>Your journey towards your dream job starts here.</p>
+        </section>
+
+        <h2 class="section-title">Explore Your Dashboard</h2>
+
+        <section class="cards">
+
+            <a class="card" href="resume.html">
+                <div class="card-icon">📄</div>
+                <h3>Resume Builder</h3>
+                <p>Create and improve your professional resume with an easy resume builder.</p>
+                <span class="card-link">Build Resume →</span>
+            </a>
+
+            <a class="card" href="questions.html">
+                <div class="card-icon">💡</div>
+                <h3>Interview Questions</h3>
+                <p>Learn and practice important Java, SQL and HR interview questions.</p>
+                <span class="card-link">Start Learning →</span>
+            </a>
+
+            <a class="card" href="quiz.html">
+                <div class="card-icon">📝</div>
+                <h3>Mock Quiz</h3>
+                <p>Test your technical knowledge and improve your interview preparation.</p>
+                <span class="card-link">Take Quiz →</span>
+            </a>
+
+            <a class="card" href="progress.html">
+                <div class="card-icon">📊</div>
+                <h3>My Progress</h3>
+                <p>Track your quiz scores, attempts and resume completion status.</p>
+                <span class="card-link">View Progress →</span>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 JobReady AI. All rights reserved.
+    </footer>
+
+    <script>
+
+        // Check Login
+        const savedUser = localStorage.getItem("jobreadyUser");
+
+        if (!savedUser) {
+
+            window.location.replace("login.html");
+
+        } else {
+
+            try {
+
+                const user = JSON.parse(savedUser);
+
+                if (!user || !user.id) {
+                    throw new Error("Invalid user session");
+                }
+
+                document.getElementById("welcomeMessage").textContent =
+                    "Welcome, " + (user.fullName || user.email || "User") + "!";
+
+            } catch (error) {
+
+                localStorage.removeItem("jobreadyUser");
+                localStorage.removeItem("userId");
+                localStorage.removeItem("userEmail");
+
+                window.location.replace("login.html");
+
+            }
+        }
+
+        // Logout
+        document.getElementById("logoutButton").addEventListener("click", function() {
+
+            localStorage.removeItem("jobreadyUser");
+            localStorage.removeItem("userId");
+            localStorage.removeItem("userEmail");
+            localStorage.removeItem("jobreadyResume");
+
+            window.location.replace("login.html");
+
+        });
+
+    </script>
+
+</body>
+</html>

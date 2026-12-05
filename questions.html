@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Questions | JobReady AI</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        body {
+            background: #f8f9ff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e1b4b;
+        }
+
+        header {
+            background: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        header strong {
+            color: #4f46e5;
+            font-size: 21px;
+        }
+
+        header a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .intro-section {
+            background: linear-gradient(120deg, #4f46e5, #7c3aed);
+            padding: 35px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(79,70,229,0.15);
+        }
+
+        .intro-section h1 {
+            color: white;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .intro-section p {
+            color: #e0e7ff;
+            line-height: 1.6;
+        }
+
+        .count {
+            color: #4f46e5;
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .controls input,
+        .controls select {
+            padding: 13px 15px;
+            border: 1px solid #dbe0f0;
+            border-radius: 10px;
+            font: inherit;
+            outline: none;
+            background: white;
+            color: #344054;
+        }
+
+        .controls input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .controls input:focus,
+        .controls select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+
+        .question {
+            background: white;
+            padding: 22px;
+            margin-bottom: 16px;
+            border-radius: 14px;
+            border: 1px solid #e8eaff;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.035);
+            transition: 0.3s ease;
+        }
+
+        .question:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(79,70,229,0.09);
+            border-color: #c7d2fe;
+        }
+
+        .question h3 {
+            color: #312e81;
+            margin-bottom: 15px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .question button {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .question button:hover {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: #f5f6ff;
+            border-left: 4px solid #6366f1;
+            border-radius: 8px;
+            color: #475569;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            color: #64748b;
+            border: 1px solid #e8eaff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 15px 18px;
+            }
+
+            header strong {
+                font-size: 16px;
+            }
+
+            main {
+                margin: 22px auto;
+                padding: 0 14px;
+            }
+
+            .intro-section {
+                padding: 25px 20px;
+            }
+
+            .intro-section h1 {
+                font-size: 24px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .controls input,
+            .controls select {
+                width: 100%;
+            }
+
+            .question {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <strong>JobReady AI | Interview Questions</strong>
+    <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+
+    <section class="intro-section">
+        <h1>Interview Practice</h1>
+        <p>
+            Prepare for your dream job by practicing Java, SQL and HR
+            interview questions. Learn at your own pace!
+        </p>
+    </section>
+
+    <p class="count" id="questionCount">55 Questions Available</p>
+
+    <div class="controls">
+
+        <input
+            id="search"
+            type="search"
+            placeholder="🔍 Search interview questions..."
+        >
+
+        <select id="category">
+            <option value="All">All Topics</option>
+            <option value="Java">Java</option>
+            <option value="SQL">SQL</option>
+            <option value="HR">HR</option>
+        </select>
+
+    </div>
+
+    <div id="questionList"></div>
+
+</main>
+
+<footer>
+    © 2026 JobReady AI. All rights reserved.
+</footer>
+
+<script>
+
+    const questions = [
+
+        // JAVA - 25
+
+        {
+            category: "Java",
+            question: "What is Java?",
+            answer: "Java is a high-level, object-oriented programming language. It is platform-independent because Java code runs on the JVM."
+        },
+        {
+            category: "Java",
+            question: "What are the main features of Java?",
+            answer: "The main features are platform independence, object-oriented programming, security, robustness, multithreading, and portability."
+        },
+        {
+            category: "Java",
+            question: "What is JVM?",
+            answer: "JVM stands for Java Virtual Machine. It executes Java bytecode and makes Java platform-independent."
+        },
+        {
+            category: "Java",
+            question: "What is the difference between JDK, JRE and JVM?",
+            answer: "JVM executes bytecode. JRE contains JVM and libraries to run Java programs. JDK contains development tools, including the compiler, along with runtime components."
+        },
+        {
+            category: "Java",
+            question: "What is a class?",
+            answer: "A class is a blueprint used to create objects. It contains variables and methods."
+        },
+        {
+            category: "Java",
+            question: "What is an object?",
+            answer: "An object is an instance of a class. It has state and behavior."
+        },
+        {
+            category: "Java",
+            question: "What are the four pillars of OOP?",
+            answer: "The four pillars are Encapsulation, Inheritance, Polymorphism and Abstraction."
+        },
+        {
+            category: "Java",
+            question: "What is encapsulation?",
+            answer: "Encapsulation means wrapping data and methods into a single unit. We use private variables and public getter and setter methods to control access."
+        },
+        {
+            category: "Java",
+            question: "What is inheritance?",
+            answer: "Inheritance allows one class to acquire the properties and methods of another class. It supports code reusability."
+        },
+        {
+            category: "Java",
+            question: "What is polymorphism?",
+            answer: "Polymorphism means one name with many forms. In Java, method overloading and method overriding are examples."
+        },
+        {
+            category: "Java",
+            question: "What is abstraction?",
+            answer: "Abstraction means hiding implementation details and showing only essential features. We achieve it using abstract classes and interfaces."
+        },
+        {
+            category: "Java",
+            question: "What is method overloading?",
+            answer: "Method overloading means creating multiple methods with the same name but different parameter lists in a class."
+        },
+        {
+            category: "Java",
+            question: "What is method overriding?",
+            answer: "Method overriding occurs when a child class provides its own implementation of an inherited method with the same signature."
+        },
+        {
+            category: "Java",
+            question: "What is a constructor?",
+            answer: "A constructor is a special member used to initialize objects. It has the same name as the class and no return type."
+        },
+        {
+            category: "Java",
+            question: "What is the difference between == and equals()?",
+            answer: "For objects, == compares references. equals() compares logical content when the class provides an appropriate implementation."
+        },
+        {
+            category: "Java",
+            question: "What is an interface?",
+            answer: "An interface defines a contract that implementing classes follow. It supports abstraction and allows a class to implement multiple interfaces."
+        },
+        {
+            category: "Java",
+            question: "What is an abstract class?",
+            answer: "An abstract class cannot be instantiated directly. It can contain abstract methods and concrete methods."
+        },
+        {
+            category: "Java",
+            question: "What is exception handling?",
+            answer: "Exception handling is a mechanism used to handle runtime problems and maintain the normal flow of a program using try, catch, finally, throw and throws."
+        },
+        {
+            category: "Java",
+            question: "What is the difference between checked and unchecked exceptions?",
+            answer: "Checked exceptions are checked by the compiler. Unchecked exceptions occur at runtime and are subclasses of RuntimeException."
+        },
+        {
+            category: "Java",
+            question: "What is the difference between ArrayList and LinkedList?",
+            answer: "ArrayList uses a dynamic array and provides fast indexed access. LinkedList uses linked nodes and can be useful for insertions and removals at certain positions."
+        },
+        {
+            category: "Java",
+            question: "What is a HashMap?",
+            answer: "HashMap stores data in key-value pairs. Keys are unique, and it allows one null key and multiple null values."
+        },
+        {
+            category: "Java",
+            question: "What is multithreading?",
+            answer: "Multithreading means executing multiple threads within a single program. It helps perform multiple tasks concurrently."
+        },
+        {
+            category: "Java",
+            question: "What is the static keyword?",
+            answer: "The static keyword belongs to the class rather than individual objects. It can be used with variables, methods and initialization blocks."
+        },
+        {
+            category: "Java",
+            question: "What is the final keyword?",
+            answer: "A final variable cannot be reassigned, a final method cannot be overridden, and a final class cannot be extended."
+        },
+        {
+            category: "Java",
+            question: "What is the difference between String, StringBuilder and StringBuffer?",
+            answer: "String is immutable. StringBuilder is mutable and not synchronized. StringBuffer is mutable and synchronized."
+        },
+
+        // SQL - 15
+
+        {
+            category: "SQL",
+            question: "What is SQL?",
+            answer: "SQL stands for Structured Query Language. It is used to create, manage and retrieve data from relational databases."
+        },
+        {
+            category: "SQL",
+            question: "What is a database?",
+            answer: "A database is an organized collection of data that can be stored, managed and accessed easily."
+        },
+        {
+            category: "SQL",
+            question: "What is a table?",
+            answer: "A table stores data in rows and columns. Each row represents a record and each column represents an attribute."
+        },
+        {
+            category: "SQL",
+            question: "What is a primary key?",
+            answer: "A primary key uniquely identifies every row in a table. It cannot contain duplicate or NULL values."
+        },
+        {
+            category: "SQL",
+            question: "What is a foreign key?",
+            answer: "A foreign key is a column or group of columns that references a primary key or unique key in another or the same table."
+        },
+        {
+            category: "SQL",
+            question: "What is the difference between DELETE, DROP and TRUNCATE?",
+            answer: "DELETE removes selected rows and supports WHERE. TRUNCATE removes all rows from a table. DROP removes the entire table structure and its data."
+        },
+        {
+            category: "SQL",
+            question: "What is the difference between WHERE and HAVING?",
+            answer: "WHERE filters rows before grouping. HAVING filters groups after GROUP BY."
+        },
+        {
+            category: "SQL",
+            question: "What is GROUP BY?",
+            answer: "GROUP BY groups rows that have the same values in specified columns. It is commonly used with aggregate functions."
+        },
+        {
+            category: "SQL",
+            question: "What is ORDER BY?",
+            answer: "ORDER BY sorts query results in ascending (ASC) or descending (DESC) order."
+        },
+        {
+            category: "SQL",
+            question: "What are aggregate functions?",
+            answer: "Aggregate functions perform calculations on multiple rows and return a single result. Examples are COUNT(), SUM(), AVG(), MIN() and MAX()."
+        },
+        {
+            category: "SQL",
+            question: "What is a JOIN?",
+            answer: "JOIN combines related rows from two or more tables using a join condition."
+        },
+        {
+            category: "SQL",
+            question: "What are the different types of JOINs?",
+            answer: "Common JOIN types are INNER JOIN, LEFT JOIN, RIGHT JOIN and CROSS JOIN. FULL OUTER JOIN is also supported by some database systems."
+        },
+        {
+            category: "SQL",
+            question: "What is the difference between CHAR and VARCHAR?",
+            answer: "CHAR is fixed-length character storage. VARCHAR stores variable-length character data."
+        },
+        {
+            category: "SQL",
+            question: "What is normalization?",
+            answer: "Normalization organizes database tables to reduce duplicate data and improve data integrity."
+        },
+        {
+            category: "SQL",
+            question: "What is a subquery?",
+            answer: "A subquery is a query written inside another SQL query. Its result is used by the outer query."
+        },
+
+        // HR - 15
+
+        {
+            category: "HR",
+            question: "Tell me about yourself.",
+            answer: "My name is Vara Prasad. I recently completed my B.Tech in Computer Science. I have knowledge of Java, SQL, HTML, CSS and JavaScript. I have also worked on a Java Full Stack project. I am looking for an opportunity to start my career and improve my technical skills."
+        },
+        {
+            category: "HR",
+            question: "Why should we hire you?",
+            answer: "I have a good foundation in programming and problem-solving. I am a quick learner, adaptable and ready to work hard. I will give my best to contribute to the organization."
+        },
+        {
+            category: "HR",
+            question: "What are your strengths?",
+            answer: "My strengths are willingness to learn, positive attitude, patience and dedication towards completing tasks."
+        },
+        {
+            category: "HR",
+            question: "What is your weakness?",
+            answer: "Sometimes I spend extra time checking my work. I am improving by managing my time and setting priorities."
+        },
+        {
+            category: "HR",
+            question: "Why do you want to join our company?",
+            answer: "I want to join your company because it provides an opportunity to learn, work with experienced professionals and develop my career."
+        },
+        {
+            category: "HR",
+            question: "Why did you choose IT?",
+            answer: "I chose IT because I am interested in technology, programming and solving real-world problems through software."
+        },
+        {
+            category: "HR",
+            question: "Where do you see yourself in five years?",
+            answer: "I see myself as a skilled software professional with strong technical knowledge, good communication skills and the ability to take responsibility."
+        },
+        {
+            category: "HR",
+            question: "Are you comfortable working in a team?",
+            answer: "Yes. I am comfortable working in a team. I believe teamwork helps us share ideas, learn from others and achieve goals."
+        },
+        {
+            category: "HR",
+            question: "How do you handle pressure?",
+            answer: "I stay calm, understand the priority of tasks and divide the work into smaller steps. I focus on completing tasks one by one."
+        },
+        {
+            category: "HR",
+            question: "Are you willing to relocate?",
+            answer: "Yes, I am open to relocating based on the job requirements and opportunities."
+        },
+        {
+            category: "HR",
+            question: "Are you willing to learn new technologies?",
+            answer: "Yes. Technology changes frequently, and I am always interested in learning new tools and technologies."
+        },
+        {
+            category: "HR",
+            question: "What do you know about our company?",
+            answer: "Before the interview, research the company's services, products, industry and recent achievements. Explain what interests you about the company."
+        },
+        {
+            category: "HR",
+            question: "Tell me about your project.",
+            answer: "Explain your project name, purpose, technologies used, main features and your contribution. Also explain one challenge you solved during development."
+        },
+        {
+            category: "HR",
+            question: "What are your salary expectations?",
+            answer: "As a fresher, my main priority is learning and gaining practical experience. I am comfortable with the company's standard salary for this role."
+        },
+        {
+            category: "HR",
+            question: "Do you have any questions for us?",
+            answer: "Yes. I would like to know about the training process, technologies used by the team and the learning opportunities available for freshers."
+        }
+
+    ];
+
+    const list = document.getElementById("questionList");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+    const questionCount = document.getElementById("questionCount");
+
+    function renderQuestions() {
+
+        const term = search.value.toLowerCase().trim();
+        const selectedCategory = category.value;
+
+        const filtered = questions.filter(item =>
+            (selectedCategory === "All" ||
+             item.category === selectedCategory) &&
+            (
+                item.question.toLowerCase().includes(term) ||
+                item.answer.toLowerCase().includes(term)
+            )
+        );
+
+        list.innerHTML = "";
+
+        questionCount.textContent =
+            `${filtered.length} Questions Found`;
+
+        if (filtered.length === 0) {
+            list.innerHTML =
+                '<p class="empty">No matching questions found.</p>';
+            return;
+        }
+
+        filtered.forEach((item, index) => {
+
+            const card = document.createElement("article");
+            card.className = "question";
+
+            const heading = document.createElement("h3");
+            heading.textContent =
+                `${index + 1}. ${item.category} — ${item.question}`;
+
+            const answer = document.createElement("p");
+            answer.className = "answer";
+            answer.textContent = item.answer;
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Show Answer";
+
+            button.addEventListener("click", () => {
+
+                const isHidden =
+                    answer.style.display === "none" ||
+                    answer.style.display === "";
+
+                answer.style.display = isHidden ? "block" : "none";
+
+                button.textContent =
+                    isHidden ? "Hide Answer" : "Show Answer";
+
+            });
+
+            card.append(heading, button, answer);
+            list.appendChild(card);
+
+        });
+    }
+
+    search.addEventListener("input", renderQuestions);
+    category.addEventListener("change", renderQuestions);
+
+    renderQuestions();
+
+</script>
+
+</body>
+</html>

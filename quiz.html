@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Quiz | JobReady AI</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f8f9ff;
+      color: #1e1b4b;
+    }
+
+    header {
+      background: white;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    }
+
+    header strong {
+      color: #4f46e5;
+      font-size: 20px;
+    }
+
+    header a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 0 18px;
+    }
+
+    .quiz-box {
+      background: white;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 5px 25px rgba(79,70,229,0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .quiz-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .quiz-heading h1 {
+      color: #1e1b4b;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .quiz-heading p {
+      color: #64748b;
+    }
+
+    #progress {
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 9px;
+      background: #e0e7ff;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    #progressFill {
+      height: 100%;
+      width: 0%;
+      background: #4f46e5;
+      transition: width 0.3s ease;
+    }
+
+    #question {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      color: #1e1b4b;
+    }
+
+    .option {
+      display: block;
+      padding: 15px;
+      margin: 12px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option:hover {
+      background: #f5f3ff;
+      border-color: #818cf8;
+    }
+
+    .option input {
+      margin-right: 12px;
+      accent-color: #4f46e5;
+    }
+
+    .option:has(input:checked) {
+      background: #eef2ff;
+      border-color: #4f46e5;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 9px;
+      background: #4f46e5;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #feedback {
+      margin-top: 18px;
+      font-weight: 600;
+    }
+
+    #result {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    #restartButton {
+      display: block;
+      margin: 20px auto 0;
+    }
+
+    .quiz-info {
+      display: flex;
+      justify-content: space-between;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    @media(max-width: 600px) {
+      .quiz-box {
+        padding: 22px 17px;
+      }
+
+      .quiz-heading h1 {
+        font-size: 23px;
+      }
+
+      #question {
+        font-size: 18px;
+      }
+
+      header strong {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <strong>JobReady AI | Mock Quiz</strong>
+    <a href="dashboard.html">← Dashboard</a>
+  </header>
+
+  <main>
+    <section class="quiz-box">
+
+      <div class="quiz-heading">
+        <h1>Java & SQL Mock Quiz</h1>
+        <p>Test your technical knowledge and improve your skills.</p>
+      </div>
+
+      <div id="quizArea">
+
+        <div class="quiz-info">
+          <span id="progress"></span>
+          <span>10 Questions</span>
+        </div>
+
+        <div class="progress-bar">
+          <div id="progressFill"></div>
+        </div>
+
+        <p id="question"></p>
+
+        <div id="options"></div>
+
+        <p id="feedback" role="status"></p>
+
+        <button id="nextButton" type="button" disabled>
+          Next Question
+        </button>
+
+      </div>
+
+      <div id="result" hidden></div>
+
+      <button id="restartButton" type="button" hidden>
+        Try Another Quiz
+      </button>
+
+    </section>
+  </main>
+
+
+<script>
+
+  const API_URL = "http://localhost:8081/api/quiz";
+
+  // Total question bank: 20 questions
+
+  const questionBank = [
+
+    {
+      question: "Which keyword is used to inherit a class in Java?",
+      options: ["implements", "extends", "inherits", "super"],
+      answer: 1
+    },
+    {
+      question: "Which collection does not allow duplicate elements?",
+      options: ["ArrayList", "LinkedList", "HashSet", "Vector"],
+      answer: 2
+    },
+    {
+      question: "What does JVM stand for?",
+      options: [
+        "Java Variable Method",
+        "Java Virtual Machine",
+        "Java Verified Mode",
+        "Java Visual Model"
+      ],
+      answer: 1
+    },
+    {
+      question: "Which method is the entry point of a Java program?",
+      options: ["start()", "run()", "main()", "execute()"],
+      answer: 2
+    },
+    {
+      question: "Which concept means hiding data inside a class?",
+      options: ["Inheritance", "Encapsulation", "Polymorphism", "Abstraction"],
+      answer: 1
+    },
+    {
+      question: "Which keyword is used to create an object in Java?",
+      options: ["class", "object", "new", "create"],
+      answer: 2
+    },
+    {
+      question: "Which of these is not a primitive data type in Java?",
+      options: ["int", "char", "boolean", "String"],
+      answer: 3
+    },
+    {
+      question: "Which keyword is used to implement an interface?",
+      options: ["extends", "implements", "interface", "import"],
+      answer: 1
+    },
+    {
+      question: "Which block is always executed in exception handling?",
+      options: ["try", "catch", "finally", "throw"],
+      answer: 2
+    },
+    {
+      question: "Which collection follows the FIFO principle?",
+      options: ["Stack", "Queue", "TreeSet", "HashMap"],
+      answer: 1
+    },
+
+    {
+      question: "Which SQL command is used to retrieve data?",
+      options: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+      answer: 2
+    },
+    {
+      question: "Which SQL clause filters rows before grouping?",
+      options: ["HAVING", "ORDER BY", "WHERE", "GROUP BY"],
+      answer: 2
+    },
+    {
+      question: "Which SQL function returns the number of rows?",
+      options: ["SUM()", "COUNT()", "TOTAL()", "ROWS()"],
+      answer: 1
+    },
+    {
+      question: "Which SQL command removes all rows from a table?",
+      options: ["DROP", "DELETE", "TRUNCATE", "ALTER"],
+      answer: 2
+    },
+    {
+      question: "Which key uniquely identifies each row in a table?",
+      options: ["Foreign Key", "Primary Key", "Candidate Key", "Composite Key"],
+      answer: 1
+    },
+    {
+      question: "Which clause is used to sort query results?",
+      options: ["GROUP BY", "ORDER BY", "WHERE", "HAVING"],
+      answer: 1
+    },
+    {
+      question: "Which SQL function returns the highest value?",
+      options: ["MIN()", "COUNT()", "MAX()", "AVG()"],
+      answer: 2
+    },
+    {
+      question: "Which operator is used to search for a pattern in SQL?",
+      options: ["IN", "LIKE", "BETWEEN", "IS"],
+      answer: 1
+    },
+    {
+      question: "Which command is used to add a new column?",
+      options: ["UPDATE", "INSERT", "ALTER", "SELECT"],
+      answer: 2
+    },
+    {
+      question: "Which SQL clause groups rows with the same values?",
+      options: ["ORDER BY", "GROUP BY", "WHERE", "DISTINCT"],
+      answer: 1
+    }
+
+  ];
+
+
+  // Select 10 random questions for every attempt
+
+  function getRandomQuestions() {
+
+    const shuffled = [...questionBank];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled.slice(0, 10);
+  }
+
+
+  let questions = getRandomQuestions();
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+  let saving = false;
+
+
+  const progress = document.getElementById("progress");
+  const progressFill = document.getElementById("progressFill");
+  const questionElement = document.getElementById("question");
+  const optionsElement = document.getElementById("options");
+  const feedback = document.getElementById("feedback");
+  const nextButton = document.getElementById("nextButton");
+  const result = document.getElementById("result");
+  const restartButton = document.getElementById("restartButton");
+  const quizArea = document.getElementById("quizArea");
+
+
+  function showQuestion() {
+
+    answered = false;
+
+    const item = questions[current];
+
+    progress.textContent =
+      `Question ${current + 1} of ${questions.length}`;
+
+    progressFill.style.width =
+      `${((current + 1) / questions.length) * 100}%`;
+
+    questionElement.textContent = item.question;
+
+    optionsElement.innerHTML = "";
+
+    feedback.textContent = "";
+
+    nextButton.disabled = true;
+
+    nextButton.textContent =
+      current === questions.length - 1
+        ? "Finish Quiz"
+        : "Next Question";
+
+
+    item.options.forEach((option, index) => {
+
+      const label = document.createElement("label");
+
+      label.className = "option";
+
+      const radio = document.createElement("input");
+
+      radio.type = "radio";
+      radio.name = "answer";
+      radio.value = index;
+
+      radio.addEventListener("change", () => {
+        checkAnswer(index);
+      });
+
+      label.append(radio, document.createTextNode(option));
+
+      optionsElement.appendChild(label);
+
+    });
+
+  }
+
+
+  function checkAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[current].answer;
+
+    if (selected === correct) {
+
+      score++;
+
+      feedback.textContent = "Correct! Well done.";
+
+      feedback.style.color = "#15803d";
+
+    } else {
+
+      feedback.textContent =
+        "Incorrect. Correct answer: " +
+        questions[current].options[correct];
+
+      feedback.style.color = "#dc2626";
+
+    }
+
+    optionsElement.querySelectorAll("input").forEach(input => {
+      input.disabled = true;
+    });
+
+    nextButton.disabled = false;
+
+  }
+
+
+  async function saveQuizResult() {
+
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+
+      result.textContent =
+        `Quiz completed! Your score: ${score} / ${questions.length}. Please login to save your result.`;
+
+      return;
+
+    }
+
+    if (saving) return;
+
+    saving = true;
+
+    try {
+
+      const response = await fetch(
+        `${API_URL}/${encodeURIComponent(userId)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            score: score,
+            totalQuestions: questions.length
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || `Server error: ${response.status}`
+        );
+      }
+
+      const attempts =
+        Number(localStorage.getItem("jobreadyQuizAttempts") || 0) + 1;
+
+      const previousBest =
+        Number(localStorage.getItem("jobreadyQuizBestScore") || 0);
+
+      localStorage.setItem(
+        "jobreadyQuizAttempts",
+        String(attempts)
+      );
+
+      localStorage.setItem(
+        "jobreadyQuizBestScore",
+        String(Math.max(score, previousBest))
+      );
+
+      result.textContent =
+        `Quiz completed! Your score: ${score} / ${questions.length}. Database saved successfully!`;
+
+      console.log("Quiz result saved:", data);
+
+    } catch (error) {
+
+      console.error("Quiz save error:", error);
+
+      result.textContent =
+        `Quiz completed! Your score: ${score} / ${questions.length}. Database save failed: ${error.message}`;
+
+    } finally {
+
+      saving = false;
+
+    }
+
+  }
+
+
+  nextButton.addEventListener("click", async () => {
+
+    if (current < questions.length - 1) {
+
+      current++;
+
+      showQuestion();
+
+    } else {
+
+      quizArea.hidden = true;
+
+      result.hidden = false;
+
+      result.textContent = "Saving your quiz result...";
+
+      restartButton.hidden = true;
+
+      progress.textContent = "Completed";
+
+      await saveQuizResult();
+
+      restartButton.hidden = false;
+
+    }
+
+  });
+
+
+  restartButton.addEventListener("click", () => {
+
+    current = 0;
+
+    score = 0;
+
+    saving = false;
+
+    // Get a fresh random set for the next attempt
+    questions = getRandomQuestions();
+
+    result.hidden = true;
+
+    restartButton.hidden = true;
+
+    quizArea.hidden = false;
+
+    showQuestion();
+
+  });
+
+
+  // Start quiz
+  showQuestion();
+
+</script>
+
+</body>
+</html>
